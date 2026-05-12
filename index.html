@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODM Garena • Elite Ops Portal</title>
+  <meta name="description" content="CODM Garena Elite Ops Portal – Latest Call of Duty Mobile updates, Tips & Tricks, weapon attachments, and tactical guides for Garena players." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="gaming.css" />
+</head>
+<body>
+
+  <section class="welcome" aria-label="Welcome banner">
+    <img src="pics/LOGO.png" alt="CHATOY JACKLORD logo" class="welcome-logo" width="170" height="170" />
+    <div class="welcome-text">
+      <h1>Welcome, Operator</h1>
+      <p>Here you are able to view what are being posted about upcoming updates, Tips&amp;Tricks and Weapon attachments.</p>
+    </div>
+  </section>
+
+  <header class="hero" role="banner" aria-label="CODM Garena hero section">
+    <h2 class="hero-title">CODM GARENA</h2>
+    <p>Elite Ops Portal • News • Tactics • Arsenal</p>
+  </header>
+
+  <header class="top-nav" role="navigation" aria-label="Main navigation">
+    <button class="hamburger-box" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMenu">
+      <span class="hamburger-line" aria-hidden="true"></span>
+      <span class="hamburger-line" aria-hidden="true"></span>
+      <span class="hamburger-line" aria-hidden="true"></span>
+    </button>
+    <nav id="siteMenu" class="site-menu" aria-label="Site links">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="GameFeatures.html">Featured Games</a>
+      <a href="GameGuides.html">Attachment</a>
+      <a href="About.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="featured-games" aria-label="Featured Games">
+    <h2>Featured Games</h2>
+    <div class="games-list">
+      <div class="game-card">
+        <h3>Call of Duty: Mobile</h3>
+        <p>Latest updates, tactics, and gunsmith builds.</p>
+      </div>
+      <div class="game-card">
+        <h3>Warzone Mobile</h3>
+        <p>Meta overview, loadouts, and survival tactics.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-bottom">
+      <p>© 2026 CHATOY JACK LORD</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const siteMenu = document.getElementById("siteMenu");
+    hamburgerBtn.addEventListener("click", function () {
+      const isExpanded = hamburgerBtn.getAttribute("aria-expanded") === "true";
+      hamburgerBtn.setAttribute("aria-expanded", String(!isExpanded));
+      hamburgerBtn.classList.toggle("active");
+      siteMenu.classList.toggle("active");
+    });
+    const links = document.querySelectorAll(".site-menu a");
+    links.forEach(link => {
+      link.addEventListener("click", function () {
+        links.forEach(l => { l.classList.remove("active"); l.removeAttribute("aria-current"); });
+        this.classList.add("active");
+        this.setAttribute("aria-current", "page");
+      });
+    });
+  </script>
+
+</body>
+</html>
